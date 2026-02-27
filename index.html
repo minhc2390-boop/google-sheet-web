@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quản lý dữ liệu</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+        padding: 20px;
+    }
+    h1 { text-align: center; }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 15px 0;
+        border-radius: 6px;
+        border: none;
+        outline: none;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #020617;
+    }
+    th, td {
+        border: 1px solid #334155;
+        padding: 10px;
+        text-align: center;
+    }
+    th {
+        background: #1e293b;
+    }
+    tr:hover {
+        background: #334155;
+        transition: 0.2s;
+    }
+</style>
+</head>
+<body>
+
+<h1>📊 Dữ liệu từ Google Sheet</h1>
+
+<input type="text" id="search" placeholder="🔍 Tìm kiếm...">
+
+<table>
+    <thead>
+        <tr id="thead"></tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+</table>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxGUaVIublRADfVk5fA_6J9oNekPlZPnNyINxtW_Rp3XRlsYoRsEq5zEPu60RF6miVa/exec";
+
+let rawData = [];
+
+fetch(API_URL)
+    .then(res => res.json())
+    .then(data => {
+        rawData = data;
+        renderTable(data);
+    });
+
+function renderTable(data) {
+    const thead = document.getElementById("thead");
+    const tbody = document.getElementById("tbody");
+    thead.innerHTML = "";
+    tbody.innerHTML = "";
+
+    if (data.length === 0) return;
+
+    Object.keys(data[0]).forEach(key => {
+        const th = document.createElement("th");
+        th.innerText = key;
+        thead.appendChild(th);
+    });
+
+    data.forEach(row => {
+        const tr = document.createElement("tr");
+        Object.values(row).forEach(value => {
+            const td = document.createElement("td");
+            td.innerText = value;
+            tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+    });
+}
+
+document.getElementById("search").addEventListener("input", e => {
+    const keyword = e.target.value.toLowerCase();
+    const filtered = rawData.filter(row =>
+        Object.values(row).some(v =>
+            String(v).toLowerCase().includes(keyword)
+        )
+    );
+    renderTable(filtered);
+});
+</script>
+
+</body>
+</html>
