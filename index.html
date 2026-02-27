@@ -50,53 +50,44 @@
     </thead>
     <tbody id="tbody"></tbody>
 </table>
+<table border="1" id="dataTable">
+  <thead>
+    <tr>
+      <th>Mã</th>
+      <th>Tên</th>
+      <th>Tuổi</th>
+      <th>Cấp đai</th>
+      <th>Học phí</th>
+      <th>Ghi chú</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxGUaVIublRADfVk5fA_6J9oNekPlZPnNyINxtW_Rp3XRlsYoRsEq5zEPu60RF6miVa/exec";
 
-let rawData = [];
-
 fetch(API_URL)
-    .then(res => res.json())
-    .then(data => {
-        rawData = data;
-        renderTable(data);
-    });
-
-function renderTable(data) {
-    const thead = document.getElementById("thead");
-    const tbody = document.getElementById("tbody");
-    thead.innerHTML = "";
+  .then(res => res.json())
+  .then(data => {
+    const tbody = document.querySelector("#dataTable tbody");
     tbody.innerHTML = "";
 
-    if (data.length === 0) return;
-
-    Object.keys(data[0]).forEach(key => {
-        const th = document.createElement("th");
-        th.innerText = key;
-        thead.appendChild(th);
-    });
-
     data.forEach(row => {
-        const tr = document.createElement("tr");
-        Object.values(row).forEach(value => {
-            const td = document.createElement("td");
-            td.innerText = value;
-            tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${row["Mã"] || ""}</td>
+        <td>${row["Tên"] || ""}</td>
+        <td>${row["Tuổi"] || ""}</td>
+        <td>${row["Cấp đai"] || ""}</td>
+        <td>${row["Học Phí"] || ""}</td>
+        <td>${row["Ghi chú"] || ""}</td>
+      `;
+      tbody.appendChild(tr);
     });
-}
+  })
+  .catch(err => console.error(err));
 
-document.getElementById("search").addEventListener("input", e => {
-    const keyword = e.target.value.toLowerCase();
-    const filtered = rawData.filter(row =>
-        Object.values(row).some(v =>
-            String(v).toLowerCase().includes(keyword)
-        )
-    );
-    renderTable(filtered);
-});
 </script>
 
 </body>
