@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Xem Võ Sinh - CLB Cái Ngang</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONT CHO TIÊU ĐỀ -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0b0f14;
+    color:#e5e7eb;
+}
+
+/* ===== HEADER 3D ===== */
+header{
+    background:#020617;
+    padding:25px 20px;
+    text-align:center;
+    perspective:1000px;
+}
+
+/* TIÊU ĐỀ 3D */
+.title-font{
+    font-family:'Montserrat',sans-serif;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:#38bdf8;
+
+    text-shadow:
+        0 2px 0 #0ea5e9,
+        0 6px 15px rgba(56,189,248,.4);
+
+    transform:translateZ(40px);
+}
+
+/* ===== LOGO 3D ===== */
+.logo-fixed img{
+    margin-top:12px;
+    height:100px;
+    transition:transform .6s ease, filter .6s ease;
+    filter:drop-shadow(0 0 10px rgba(0,198,255,.6));
+}
+
+.logo-fixed img:hover{
+    transform:rotateY(15deg) rotateX(8deg) scale(1.08);
+    filter:drop-shadow(0 0 20px rgba(0,198,255,.9));
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    max-width:900px;
+    margin:40px auto;
+    perspective:1200px;
+}
+
+/* ===== TABLE CARD 3D ===== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#111827;
+    border-radius:14px;
+    overflow:hidden;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.6),
+        inset 0 1px 0 rgba(255,255,255,.05);
+
+    transform:translateZ(0);
+}
+
+/* HEADER TABLE */
+th{
+    padding:14px;
+    color:#38bdf8;
+    background:#020617;
+    border-bottom:1px solid #1f2937;
+}
+body{
+    animation: pageFade .6s ease;
+}
+
+@keyframes pageFade{
+    from{
+        opacity:0;
+        transform:scale(.98);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* CELL */
+td{
+    padding:14px;
+    border-bottom:1px solid #1f2937;
+    transition:all .3s ease;
+}
+
+/* ===== HOVER DÒNG (3D LIFT) ===== */
+tbody tr{
+    transition:transform .3s ease, box-shadow .3s ease;
+    transform-style:preserve-3d;
+}
+
+tbody tr:hover{
+    transform:
+        translateY(-6px)
+        rotateX(3deg)
+        scale(1.02);
+    box-shadow:0 20px 40px rgba(0,0,0,.6);
+    background:#020617;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    color:#9ca3af;
+    padding:20px;
+    margin-top:30px;
+}
+
+/* ===== ANIMATION KHI LOAD ===== */
+@keyframes fadeUp {
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+mark{
+    background:#38bdf8;
+    color:#020617;
+    padding:2px 4px;
+    border-radius:4px;
+}
+
+/* áp dụng */
+header,
+.container,
+footer{
+    animation:fadeUp .8s ease both;
+}
+
+header{animation-delay:.1s}
+.container{animation-delay:.3s}
+footer{animation-delay:.5s}
+
+.logo-fixed{
+    perspective:800px;
+}
+
+.logo-fixed img{
+    transition:transform .15s ease;
+    transform-style:preserve-3d;
+}
+
+.title-font{
+    animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #38bdf8}
+    to{text-shadow:0 0 20px #0ea5e9}
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+table{
+    background: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.search-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#020617;
+    padding:12px 16px;
+    border-radius:14px;
+    transition:.3s;
+}
+
+.search-box:focus-within{
+    box-shadow:0 0 0 2px #38bdf8;
+    transform:scale(1.02);
+}
+
+.search-box span{
+    opacity:.6;
+    transition:.3s;
+}
+
+.search-box:focus-within span{
+    opacity:1;
+    transform:scale(1.2);
+}
+
+/* ===== LOGO RESPONSIVE MOBILE ===== */
+.logo-fixed{
+    display:flex;
+    justify-content:center;
+    margin-top:12px;
+}
+
+.logo-fixed img{
+    max-width:120px;
+    width:30vw;
+    height:auto;
+
+    filter:drop-shadow(0 0 10px rgba(0,198,255,.6));
+    transition:.4s ease;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width:600px){
+    .logo-fixed img{
+        width:40vw;
+        max-width:100px;
+    }
+}
+
+/* ===== HIỆU ỨNG NHẸ CHO MOBILE (tap) ===== */
+.logo-fixed img:active{
+    transform:scale(.95);
+}
+
+/* ===== FALLBACK NẾU ẢNH LỖI ===== */
+.logo-fixed img{
+    background:#020617;
+    border-radius:12px;
+    padding:6px;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+/* ===== LOGO TÂM BINH CSS ===== */
+.logo-wrap{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:18px;
+    padding:20px 28px;
+    background:#0b0f14;
+    border-radius:16px;
+
+    transform:skewX(-8deg);
+}
+
+/* ===== ĐÁ QUÝ ĐỎ TRONG SUỐT ===== */
+.shield{
+    width:90px;
+    height:90px;
+    position:relative;
+
+    /* nền đỏ trong suốt */
+    background:
+        linear-gradient(135deg,
+            rgba(255, 0, 0, 0.65),
+            rgba(255, 0, 30, 0.55) 40%,
+            rgba(134, 0, 11, 0.5) 70%,
+            rgba(255, 87, 87, 0.6)
+        );
+
+    backdrop-filter: blur(4px);
+
+    clip-path:polygon(
+        50% 0%,
+        85% 15%,
+        100% 50%,
+        85% 85%,
+        50% 100%,
+        15% 85%,
+        0% 50%,
+        15% 15%
+    );
+
+    box-shadow:
+        inset 0 0 20px rgba(255,255,255,.45),
+        inset -10px -10px 25px rgba(0,0,0,.4),
+        0 0 30px rgba(255,60,60,.6);
+
+    transform:rotate(45deg);
+    border:1px solid rgba(255,255,255,.35);
+}
+
+/* phản xạ ánh sáng */
+.shield::before{
+    content:"";
+    position:absolute;
+    inset:12%;
+    background:linear-gradient(
+        135deg,
+        rgba(255,255,255,.6),
+        rgba(255,255,255,0)
+    );
+    clip-path:inherit;
+    opacity:.5;
+}
+
+/* đốm sáng */
+.shield::after{
+    content:"";
+    position:absolute;
+    top:18%;
+    left:25%;
+    width:14px;
+    height:14px;
+    background:rgba(255,255,255,.9);
+    border-radius:50%;
+    box-shadow:0 0 12px rgba(255,255,255,.9);
+}
+
+
+/* ===== TEXT ===== */
+.logo-text{
+    color:white;
+    font-family:'Montserrat',sans-serif;
+    transform:skewX(8deg);
+}
+
+.main-text{
+    font-size:48px;
+    font-weight:900;
+    letter-spacing:2px;
+
+    color:#f9fafb;
+    text-shadow:
+        3px 3px 0 #020617,
+        0 0 15px rgba(255,255,255,.4);
+}
+
+.sub-text{
+    margin-top:-6px;
+    font-size:14px;
+    letter-spacing:4px;
+    text-align:center;
+    color:#e5e7eb;
+}
+
+/* ===== HIỆU ỨNG ===== */
+.logo-wrap{
+    transition:.5s ease;
+}
+
+.logo-wrap:hover{
+    transform:skewX(-8deg) scale(1.05);
+    box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width:600px){
+    .main-text{font-size:32px}
+    .shield{width:60px;height:80px}
+}
+
+/* ===== TẮT HOÀN TOÀN ANIMATION / DI CHUYỂN THEO CHUỘT CỦA BẢNG ===== */
+
+/* Tắt mọi transform + transition của bảng */
+table,
+td{
+    transform: none !important;
+}
+
+
+
+
+</style>
+</head>
+
+<body>
+    
+<header>
+    <div class="title-font">Danh sách võ sinh CLB Cái Ngang</div>
+
+<div class="logo-wrap">
+  <div class="shield"></div>
+
+  <div class="logo-text">
+    <div class="main-text">CÁI NGANG</div>
+    <div class="sub-text">TAEKWONDO</div>
+  </div>
+</div>
+</header>
+
+
+<div class="container">
+    <div class="search-box">
+        <span>🔍</span>
+        <input id="search" placeholder="Tìm theo mã, tên, tuổi, cấp đai...">
+    </div>
+</div>
+<div class="container">
+<table>
+<thead>
+<tr>
+    <th>Mã</th>
+    <th>Họ tên</th>
+    <th>Tuổi</th>
+    <th>Cấp đai</th>
+    <th>Học phí</th>
+    <th>Ghi chú</th>
+</tr>
+</thead>
+<tbody id="list"></tbody>
+</table>
+</div>
+
+<footer>© 2026 CLB Võ Thuật Cái Ngang</footer>
+
+<script>
+const SHEET_URL = "https://opensheet.elk.sh/1_2BWxr1yMF8uphA0_g60WNudFmw_je3VZuJxyczAt_Y/Sheet1";
+
+const tbody = document.getElementById("tbody");
+const total = document.getElementById("total");
+
+async function loadData(){
+    const res = await fetch(SHEET_URL);
+    const data = await res.json();
+
+    tbody.innerHTML = "";
+    data.forEach(vs=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+        <td>${vs["Mã"]}</td>
+        <td>${vs["Họ tên"]}</td>
+        <td>${vs["Tuổi"]}</td>
+        <td>${vs["Cấp đai"]}</td>
+        <td>${vs["Đã đóng"]}</td>
+        <td>${vs["Ghi chú"] || ""}</td>
+        <td>-</td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    total.textContent = data.length;
+}
+
+loadData();
+</script>
+
+</body>
+</html>
